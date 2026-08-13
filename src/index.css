@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Poppins", "Segoe UI", sans-serif;
+
+  --color-ivory: #fbf6ec;
+  --color-cream: #f4ead8;
+  --color-maroon: #5c0f1e;
+  --color-maroon-dark: #3d0913;
+  --color-saffron: #e8792c;
+  --color-saffron-light: #f4a950;
+  --color-gold: #c9a34a;
+  --color-gold-light: #e6cd8f;
+  --color-charcoal: #241f1c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-maroon-dark);
+}
+
+/* subtle mandala corner motif, reused across sections */
+.mandala-corner {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, transparent 0 30%, currentColor 30% 32%, transparent 32% 40%, currentColor 40% 42%, transparent 42%),
+    repeating-conic-gradient(currentColor 0deg 4deg, transparent 4deg 18deg);
+  border-radius: 9999px;
+  mask-image: radial-gradient(circle, black 60%, transparent 75%);
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  height: 1px;
+  width: 2.5rem;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
